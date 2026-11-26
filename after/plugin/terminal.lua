@@ -11,13 +11,13 @@ end
 
 -- Run when the colorscheme is loaded
 vim.api.nvim_create_autocmd('ColorScheme', {
-  pattern = 'poimandresish',
+  pattern = { 'poimandresish', 'poimandresish-light' },
   callback = function()
     set_terminal_cursor_colors()
   end,
 })
 
 -- Run immediately if the colorscheme is already loaded
-if vim.g.colors_name == 'poimandresish' then
+if vim.g.colors_name == 'poimandresish' or vim.g.colors_name == 'poimandresish-light' then
   set_terminal_cursor_colors()
 end

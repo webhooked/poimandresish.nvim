@@ -27,10 +27,10 @@ function M.get(config)
     CursorLineNr = { fg = p.text, style = 'NONE' },
     DarkenedPanel = { bg = groups.panel },
     DarkenedStatusline = { bg = groups.panel },
-    DiffAdd = { bg = blend(groups.git_add, groups.background, 0.5) },
-    DiffChange = { bg = blend(groups.git_change, groups.background, 0.5) },
-    DiffDelete = { bg = blend(groups.git_delete, groups.background, 0.5) },
-    DiffText = { bg = blend(groups.git_text, groups.background, 0.5) },
+    DiffAdd = { bg = blend(groups.git_add, groups.background, p.diff_blend) },
+    DiffChange = { bg = blend(groups.git_change, groups.background, p.diff_blend) },
+    DiffDelete = { bg = blend(groups.git_delete, groups.background, p.diff_blend) },
+    DiffText = { bg = blend(groups.git_text, groups.background, p.diff_blend) },
     diffAdded = { link = 'DiffAdd' },
     diffChanged = { link = 'DiffChange' },
     diffRemoved = { link = 'DiffDelete' },
@@ -43,7 +43,7 @@ function M.get(config)
     Folded = { fg = p.text, bg = groups.panel },
     IncSearch = { fg = p.background3, bg = p.blue2 },
     LineNr = { fg = p.blueGray3 },
-    MatchParen = { fg = p.blue2, bg = p.blueGray3 },
+    MatchParen = { fg = p.blue2, bg = p.match_paren_bg },
     ModeMsg = { fg = p.blue3 },
     MoreMsg = { fg = p.blue3 },
     NonText = { fg = p.blue4 },
@@ -52,16 +52,16 @@ function M.get(config)
     NormalNC = { fg = p.text, bg = styles.nc_background },
     NvimInternalError = { fg = '#ffffff', bg = p.pink3 },
     Pmenu = { fg = p.blueGray1, bg = styles.float_background },
-    PmenuSbar = { bg = p.blueGray2 },
+    PmenuSbar = { bg = p.scrollbar },
     PmenuSel = { fg = p.text, bg = p.blueGray4 },
-    PmenuThumb = { bg = p.blueGray3 },
+    PmenuThumb = { bg = p.scrollbar_thumb },
     Question = { fg = p.yellow },
     -- QuickFixLine = {},
     -- RedrawDebugNormal = {}
     RedrawDebugClear = { fg = '#ffffff', bg = p.yellow },
     RedrawDebugComposed = { fg = '#ffffff', bg = p.teal2 },
     RedrawDebugRecompose = { fg = '#ffffff', bg = p.pink3 },
-    Search = { fg = p.white, bg = p.blueGray3 },
+    Search = { fg = p.search_fg, bg = p.search_bg },
     SpecialKey = { fg = p.teal1 },
     SpellBad = { sp = p.pink3, style = 'undercurl' },
     SpellCap = { sp = p.blue1, style = 'undercurl' },
@@ -77,7 +77,7 @@ function M.get(config)
     TabLineSel = { fg = p.text, bg = p.none },
     Title = { fg = p.text },
     VertSplit = { fg = groups.border, bg = styles.vert_split },
-    Visual = { fg = p.text, bg = p.blueGray3 },
+    Visual = { fg = p.text, bg = p.selection },
     -- VisualNOS = {},
     WarningMsg = { fg = p.yellow },
     Whitespace = { fg = p.blueGray3 },
@@ -331,7 +331,7 @@ function M.get(config)
     },
     SnacksPickerInputTitle = { fg = p.text, bg = p.none },
     SnacksPickerBoxTitle = { fg = p.text, bg = p.none },
-    SnacksPickerSelected = { fg = p.text, bg = p.blueGray3 },
+    SnacksPickerSelected = { fg = p.text, bg = p.selection },
     SnacksPickerPickWinCurrent = {
       fg = p.text,
       bg = p.none,
@@ -339,7 +339,7 @@ function M.get(config)
     },
     SnacksPickerPickWin = {
       fg = p.text,
-      bg = p.blueGray3,
+      bg = p.selection,
       bold = true,
     },
 
@@ -493,7 +493,7 @@ function M.get(config)
     CmpItemKindVariable = { fg = p.teal1 },
 
     -- ray-x/lsp_signature.nvim
-    LspSignatureActiveParameter = { bg = p.blueGray1 },
+    LspSignatureActiveParameter = { bg = p.active_parameter },
 
     -- rlane/pounce.nvim
     PounceAccept = { fg = p.pink3, bg = p.text },
@@ -636,22 +636,9 @@ function M.get(config)
     WinBarNC = { fg = p.blueGray2, bg = p.none },
   }
 
-  vim.g.terminal_color_0 = p.background3 -- black
-  vim.g.terminal_color_8 = p.background3 -- bright black
-  vim.g.terminal_color_1 = p.pink3 -- red
-  vim.g.terminal_color_9 = p.pink3 -- bright red
-  vim.g.terminal_color_2 = p.teal1 -- green
-  vim.g.terminal_color_10 = p.teal1 -- bright green
-  vim.g.terminal_color_3 = p.yellow -- yellow
-  vim.g.terminal_color_11 = p.yellow -- bright yellow
-  vim.g.terminal_color_4 = p.blue1 -- blue
-  vim.g.terminal_color_12 = p.blue2 -- bright blue
-  vim.g.terminal_color_5 = p.pink2 -- magenta
-  vim.g.terminal_color_13 = p.pink2 -- bright magenta
-  vim.g.terminal_color_6 = p.blue1 -- cyan
-  vim.g.terminal_color_14 = p.blue2 -- bright cyan
-  vim.g.terminal_color_7 = p.white -- white
-  vim.g.terminal_color_15 = p.white -- bright white
+  for i, color in ipairs(p.terminal) do
+    vim.g['terminal_color_' .. (i - 1)] = color
+  end
 
   return theme
 end

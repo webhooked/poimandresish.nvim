@@ -1,0 +1,84 @@
+[metadata]
+name = 'Poimandresish Light'
+author = 'Webhooked'
+origin_url = "https://github.com/webhooked/poimandresish.nvim"
+
+[colors]
+ansi = [
+    '#272C3B',
+    '#B5366D',
+    '#00755F',
+    '#7D5F00',
+    '#06699A',
+    '#A34483',
+    '#06699A',
+    '#8F9AAB',
+]
+brights = [
+    '#646A85',
+    '#B5366D',
+    '#00755F',
+    '#7D5F00',
+    '#3765A8',
+    '#A34483',
+    '#3765A8',
+    '#8F9AAB',
+]
+background = '#F4F6FA'
+foreground = '#272C3B'
+compose_cursor = '#A34483'
+cursor_bg = '#272C3B'
+cursor_border = '#272C3B'
+cursor_fg = '#F4F6FA'
+scrollbar_thumb = '#B4BECC'
+selection_bg = '#CFDAE8'
+selection_fg = '#272C3B'
+split = '#D6DCE6'
+visual_bell = '#CFDAE8'
+
+[colors.indexed]
+16 = '#00755F'
+17 = '#B5366D'
+
+[colors.tab_bar]
+background = '#E4E9F0'
+
+[colors.tab_bar.active_tab]
+bg_color = '#F4F6FA'
+fg_color = '#272C3B'
+intensity = 'Normal'
+italic = false
+strikethrough = false
+underline = 'None'
+
+[colors.tab_bar.inactive_tab]
+bg_color = '#E4E9F0'
+fg_color = '#646A85'
+intensity = 'Normal'
+italic = false
+strikethrough = false
+underline = 'None'
+
+[colors.tab_bar.inactive_tab_hover]
+bg_color = '#E4E9F0'
+fg_color = '#4E5573'
+intensity = 'Normal'
+italic = false
+strikethrough = false
+underline = 'None'
+
+[colors.tab_bar.new_tab]
+bg_color = '#E4E9F0'
+fg_color = '#646A85'
+intensity = 'Normal'
+italic = false
+strikethrough = false
+underline = 'None'
+
+[colors.tab_bar.new_tab_hover]
+bg_color = '#E4E9F0'
+fg_color = '#4E5573'
+intensity = 'Normal'
+italic = true
+strikethrough = false
+underline = 'None'

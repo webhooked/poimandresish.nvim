@@ -117,6 +117,30 @@ vim.cmd('colorscheme poimandresish')
 colorscheme poimandresish
 ```
 
+### Light variant
+
+`poimandresish` follows `'background'`: dark loads the `night` variant, light
+loads the light palette (both configurable with `background`, below). Changing
+`'background'` later, by hand or with a plugin such as
+[auto-dark-mode.nvim](https://github.com/f-person/auto-dark-mode.nvim),
+reloads the theme in the matching variant.
+
+`poimandresish-light` always loads the light palette and sets `'background'`
+to light:
+
+```lua
+vim.cmd('colorscheme poimandresish-light')
+```
+
+The light palette keeps every color's role and hue from the dark one, with
+lightness flipped: accents are deepened to at least 5:1 contrast on the
+background (`#F4F6FA`), body text is `#272C3B` (12.9:1), and the dim colors
+(line numbers, whitespace, borders) stay as dim as in the dark theme.
+
+Matching terminal themes are in [`extra/`](./extra): Ghostty
+(`extra/ghostty/poimandresish-light`) and WezTerm
+(`extra/wezterm/poimandresish-light.toml`).
+
 ## ⚙️ Configuration:
 
 **Setup function options**:
@@ -130,10 +154,14 @@ require('poimandresish').setup {
   disable_italics = false, -- disable italics
   transparent = false, -- enable transparent background (overrides disable_background)
   background = { -- background color variants
-    light = "storm", -- used when vim.o.background = "light"
+    light = "light", -- used when vim.o.background = "light"
     dark = "night",  -- used when vim.o.background = "dark"
   },
-  -- Available background options: "noir" (#13151D), "night" (#1B1E28), "storm" (#252B37)
+  -- Available background options:
+  --   dark palette:  "noir" (#13151D), "night" (#1B1E28), "storm" (#252B37)
+  --   light palette: "light" (#F4F6FA)
+  -- Any of them works in either slot, e.g. light = "storm" keeps a dark theme
+  -- when 'background' is light.
   -- You can also use the simplified options:
   -- bold = false,    -- shorthand for bold_vert_split
   -- italics = true,  -- shorthand for disable_italics (inverted)
@@ -149,14 +177,22 @@ require('poimandresish').setup {
   italics = false,
 }
 
--- Dark theme with noir background
+-- Storm when dark, the light palette when light
 require('poimandresish').setup {
   background = {
-    light = "storm",
-    dark = "noir",
+    light = "light",
+    dark = "storm",
   },
   bold = false,
   italics = false,
+}
+
+-- Always dark: noir background, even when 'background' is light
+require('poimandresish').setup {
+  background = {
+    light = "noir",
+    dark = "noir",
+  },
 }
 ```
 
@@ -171,6 +207,9 @@ require('lualine').setup {
   }
 }
 ```
+
+The lualine theme follows the loaded variant, light included; `theme = 'auto'`
+also works with `poimandresish-light`.
 
 ## Contributions
 
